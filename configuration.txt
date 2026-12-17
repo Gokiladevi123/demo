@@ -1,0 +1,54 @@
+EKS
+
+Create --> name: multi-cloud-cluster --> cluster service role (IAM roles: aws service, use case: EKS cluster,awseksclusteerpolicy -->
+Neworking --> cluster end point: public private, --> 
+Configure login --> default (disable)
+add-ons --> default
+version --> default  ---> create
+--------------------------
+once cluster is ready go inside the compute and create node group
+name, role, 2-2-2, scalilng off, subnet-pirvate, create
+----------------------------------
+EC2 --> amazon Linux
+login to the EC2 and check
+aws --version
+aws configure
+aws eks update-kubeconfig --region us-east-1 --name multi-cloud-cluster
+kubectl get nodes -o wide
+(node details)
+kubectl get po -A
+
+inside your cluster go to network and change access settings.
+--------------------------------
+kubectl apply -f nginx-deployment.yaml
+(nginx-deployment.apps/ngnix-deployment created)
+
+cat nginx-deployment.yml
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: nginx-deployment
+
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+
+  template:
+    metadata:
+      labels:
+        app: nginx
+
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+---------------------------
+kubectl get deployments
+kubectl port-forward pod/<pod-name> 8080:80
+(access from local host)
