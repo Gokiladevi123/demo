@@ -1,5 +1,5 @@
 EKS
-
+Successfully edited
 Create --> name: multi-cloud-cluster --> cluster service role (IAM roles: aws service, use case: EKS cluster,awseksclusteerpolicy -->
 Neworking --> cluster end point: public private, --> 
 Configure login --> default (disable)
